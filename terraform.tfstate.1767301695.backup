@@ -1,0 +1,1901 @@
+{
+  "version": 4,
+  "terraform_version": "1.5.7",
+  "serial": 114,
+  "lineage": "c2575e88-4166-c4c5-834f-4c03a30ab385",
+  "outputs": {
+    "bucket_base_url": {
+      "value": "https://objectstorage.ap-hyderabad-1.oraclecloud.com/n/axhkwnkpr4cl/b/tejaswi-app-frontend/o/",
+      "type": "string"
+    },
+    "database_connection_info": {
+      "value": {
+        "database": "societyapp",
+        "host": "(description= (retry_count=20)(retry_delay=3)(address=(protocol=tcps)(port=1522)(host=adb.ap-hyderabad-1.oraclecloud.com))(connect_data=(service_name=ged44a95a23343b_societyapp_high.adb.oraclecloud.com))(security=(ssl_server_dn_match=yes)))",
+        "username": "ADMIN"
+      },
+      "type": [
+        "object",
+        {
+          "database": "string",
+          "host": "string",
+          "username": "string"
+        }
+      ],
+      "sensitive": true
+    },
+    "frontend_url": {
+      "value": "https://objectstorage.ap-hyderabad-1.oraclecloud.com/n/axhkwnkpr4cl/b/tejaswi-app-frontend/o/index.html",
+      "type": "string"
+    }
+  },
+  "resources": [
+    {
+      "mode": "data",
+      "type": "oci_core_subnets",
+      "name": "existing_subnets",
+      "provider": "provider[\"registry.terraform.io/hashicorp/oci\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "compartment_id": "ocid1.compartment.oc1..aaaaaaaa5zbgk63buau7eukjy7djkyiiky7ayfsjm27vvht2qlkgr3kgj7za",
+            "display_name": null,
+            "filter": [
+              {
+                "name": "vcn-id",
+                "regex": false,
+                "values": [
+                  "ocid1.vcn.oc1.ap-hyderabad-1.amaaaaaabeed5hqav7p7zxhwfzng7rasktvprdf3taxn5gtekqt74xnjhv2a"
+                ]
+              }
+            ],
+            "id": "CoreSubnetsDataSource-305460146",
+            "state": null,
+            "subnets": [],
+            "vcn_id": null
+          },
+          "sensitive_attributes": []
+        }
+      ]
+    },
+    {
+      "mode": "data",
+      "type": "oci_core_vcns",
+      "name": "existing_vcns",
+      "provider": "provider[\"registry.terraform.io/hashicorp/oci\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "compartment_id": "ocid1.compartment.oc1..aaaaaaaa5zbgk63buau7eukjy7djkyiiky7ayfsjm27vvht2qlkgr3kgj7za",
+            "display_name": null,
+            "filter": null,
+            "id": "CoreVcnsDataSource-305460146",
+            "state": null,
+            "virtual_networks": [
+              {
+                "byoipv6cidr_blocks": [],
+                "byoipv6cidr_details": [],
+                "cidr_block": "10.0.0.0/16",
+                "cidr_blocks": [
+                  "10.0.0.0/16"
+                ],
+                "compartment_id": "ocid1.compartment.oc1..aaaaaaaa5zbgk63buau7eukjy7djkyiiky7ayfsjm27vvht2qlkgr3kgj7za",
+                "default_dhcp_options_id": "ocid1.dhcpoptions.oc1.ap-hyderabad-1.aaaaaaaakyfzdyf4zwvqipcmxfr6csu6ypn4jrcygnhh7kvirc7bqpg7toma",
+                "default_route_table_id": "ocid1.routetable.oc1.ap-hyderabad-1.aaaaaaaa7lqrjg7zf5oifarbfpk4e3t2cwguxida3c637bwzmkkymxwpqlua",
+                "default_security_list_id": "ocid1.securitylist.oc1.ap-hyderabad-1.aaaaaaaagktktjubmt4rcmnfvgznbwjoywpsh34ebkw3cwch4ofcvu7dqwaq",
+                "defined_tags": {
+                  "Oracle-Tags.CreatedBy": "default/tejaswi.toshita@gmail.com",
+                  "Oracle-Tags.CreatedOn": "2026-01-01T21:06:37.290Z"
+                },
+                "display_name": "societyapp-vcn",
+                "dns_label": "societyapp",
+                "freeform_tags": {},
+                "id": "ocid1.vcn.oc1.ap-hyderabad-1.amaaaaaabeed5hqav7p7zxhwfzng7rasktvprdf3taxn5gtekqt74xnjhv2a",
+                "ipv6cidr_blocks": [],
+                "ipv6private_cidr_blocks": [],
+                "is_ipv6enabled": false,
+                "is_oracle_gua_allocation_enabled": false,
+                "security_attributes": {},
+                "state": "AVAILABLE",
+                "time_created": "2026-01-01 21:06:37.334 +0000 UTC",
+                "vcn_domain_name": "societyapp.oraclevcn.com"
+              }
+            ]
+          },
+          "sensitive_attributes": []
+        }
+      ]
+    },
+    {
+      "mode": "data",
+      "type": "oci_database_autonomous_database",
+      "name": "backend_db_data",
+      "provider": "provider[\"registry.terraform.io/hashicorp/oci\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "actual_used_data_storage_size_in_tbs": 0.004001796245574951,
+            "additional_attributes": {},
+            "admin_password": null,
+            "allocated_storage_size_in_tbs": 0.0087890625,
+            "apex_details": [
+              {
+                "apex_version": "",
+                "ords_version": "25.4.0.344.1128"
+              }
+            ],
+            "are_primary_whitelisted_ips_used": null,
+            "auto_refresh_frequency_in_seconds": null,
+            "auto_refresh_point_lag_in_seconds": null,
+            "autonomous_container_database_id": null,
+            "autonomous_database_backup_id": null,
+            "autonomous_database_id": "ocid1.autonomousdatabase.oc1.ap-hyderabad-1.anuhsljrbeed5hqaz3wwulk3v2244rs2oszmbjyhfqsf4d7v3plmsmfavqka",
+            "autonomous_maintenance_schedule_type": "REGULAR",
+            "availability_domain": "taDC:AP-HYDERABAD-1-AD-1",
+            "available_upgrade_versions": [
+              "23ai",
+              "26ai"
+            ],
+            "backup_config": [
+              {
+                "manual_backup_bucket_name": "",
+                "manual_backup_type": "NONE"
+              }
+            ],
+            "backup_retention_period_in_days": 60,
+            "byol_compute_count_limit": null,
+            "character_set": "AL32UTF8",
+            "clone_table_space_list": [],
+            "clone_type": "",
+            "cluster_placement_group_id": null,
+            "compartment_id": "ocid1.compartment.oc1..aaaaaaaa5zbgk63buau7eukjy7djkyiiky7ayfsjm27vvht2qlkgr3kgj7za",
+            "compute_count": 1,
+            "compute_model": "ECPU",
+            "connection_strings": [
+              {
+                "all_connection_strings": {
+                  "HIGH": "adb.ap-hyderabad-1.oraclecloud.com:1522/ged44a95a23343b_societyapp_high.adb.oraclecloud.com",
+                  "LOW": "adb.ap-hyderabad-1.oraclecloud.com:1522/ged44a95a23343b_societyapp_low.adb.oraclecloud.com",
+                  "MEDIUM": "adb.ap-hyderabad-1.oraclecloud.com:1522/ged44a95a23343b_societyapp_medium.adb.oraclecloud.com",
+                  "TP": "adb.ap-hyderabad-1.oraclecloud.com:1522/ged44a95a23343b_societyapp_tp.adb.oraclecloud.com",
+                  "TPURGENT": "adb.ap-hyderabad-1.oraclecloud.com:1522/ged44a95a23343b_societyapp_tpurgent.adb.oraclecloud.com"
+                },
+                "dedicated": "",
+                "high": "adb.ap-hyderabad-1.oraclecloud.com:1522/ged44a95a23343b_societyapp_high.adb.oraclecloud.com",
+                "low": "adb.ap-hyderabad-1.oraclecloud.com:1522/ged44a95a23343b_societyapp_low.adb.oraclecloud.com",
+                "medium": "adb.ap-hyderabad-1.oraclecloud.com:1522/ged44a95a23343b_societyapp_medium.adb.oraclecloud.com",
+                "profiles": [
+                  {
+                    "consumer_group": "HIGH",
+                    "display_name": "societyapp_high",
+                    "host_format": "FQDN",
+                    "is_regional": false,
+                    "protocol": "TCPS",
+                    "session_mode": "DIRECT",
+                    "syntax_format": "LONG",
+                    "tls_authentication": "MUTUAL",
+                    "value": "(description= (retry_count=20)(retry_delay=3)(address=(protocol=tcps)(port=1522)(host=adb.ap-hyderabad-1.oraclecloud.com))(connect_data=(service_name=ged44a95a23343b_societyapp_high.adb.oraclecloud.com))(security=(ssl_server_dn_match=yes)))"
+                  },
+                  {
+                    "consumer_group": "MEDIUM",
+                    "display_name": "societyapp_medium",
+                    "host_format": "FQDN",
+                    "is_regional": false,
+                    "protocol": "TCPS",
+                    "session_mode": "DIRECT",
+                    "syntax_format": "LONG",
+                    "tls_authentication": "MUTUAL",
+                    "value": "(description= (retry_count=20)(retry_delay=3)(address=(protocol=tcps)(port=1522)(host=adb.ap-hyderabad-1.oraclecloud.com))(connect_data=(service_name=ged44a95a23343b_societyapp_medium.adb.oraclecloud.com))(security=(ssl_server_dn_match=yes)))"
+                  },
+                  {
+                    "consumer_group": "LOW",
+                    "display_name": "societyapp_low",
+                    "host_format": "FQDN",
+                    "is_regional": false,
+                    "protocol": "TCPS",
+                    "session_mode": "DIRECT",
+                    "syntax_format": "LONG",
+                    "tls_authentication": "MUTUAL",
+                    "value": "(description= (retry_count=20)(retry_delay=3)(address=(protocol=tcps)(port=1522)(host=adb.ap-hyderabad-1.oraclecloud.com))(connect_data=(service_name=ged44a95a23343b_societyapp_low.adb.oraclecloud.com))(security=(ssl_server_dn_match=yes)))"
+                  },
+                  {
+                    "consumer_group": "TP",
+                    "display_name": "societyapp_tp",
+                    "host_format": "FQDN",
+                    "is_regional": false,
+                    "protocol": "TCPS",
+                    "session_mode": "DIRECT",
+                    "syntax_format": "LONG",
+                    "tls_authentication": "MUTUAL",
+                    "value": "(description= (retry_count=20)(retry_delay=3)(address=(protocol=tcps)(port=1522)(host=adb.ap-hyderabad-1.oraclecloud.com))(connect_data=(service_name=ged44a95a23343b_societyapp_tp.adb.oraclecloud.com))(security=(ssl_server_dn_match=yes)))"
+                  },
+                  {
+                    "consumer_group": "TPURGENT",
+                    "display_name": "societyapp_tpurgent",
+                    "host_format": "FQDN",
+                    "is_regional": false,
+                    "protocol": "TCPS",
+                    "session_mode": "DIRECT",
+                    "syntax_format": "LONG",
+                    "tls_authentication": "MUTUAL",
+                    "value": "(description= (retry_count=20)(retry_delay=3)(address=(protocol=tcps)(port=1522)(host=adb.ap-hyderabad-1.oraclecloud.com))(connect_data=(service_name=ged44a95a23343b_societyapp_tpurgent.adb.oraclecloud.com))(security=(ssl_server_dn_match=yes)))"
+                  }
+                ]
+              }
+            ],
+            "connection_urls": [
+              {
+                "apex_url": "https://GED44A95A23343B-SOCIETYAPP.adb.ap-hyderabad-1.oraclecloudapps.com/ords/apex",
+                "database_transforms_url": "https://GED44A95A23343B-SOCIETYAPP.adb.ap-hyderabad-1.oraclecloudapps.com/odi/",
+                "graph_studio_url": "https://GED44A95A23343B-SOCIETYAPP.adb.ap-hyderabad-1.oraclecloudapps.com/graphstudio/",
+                "machine_learning_notebook_url": "https://GED44A95A23343B-SOCIETYAPP.adb.ap-hyderabad-1.oraclecloudapps.com/oml/",
+                "machine_learning_user_management_url": "https://GED44A95A23343B-SOCIETYAPP.adb.ap-hyderabad-1.oraclecloudapps.com/omlusers/",
+                "mongo_db_url": "",
+                "ords_url": "https://GED44A95A23343B-SOCIETYAPP.adb.ap-hyderabad-1.oraclecloudapps.com/ords/",
+                "sql_dev_web_url": "https://GED44A95A23343B-SOCIETYAPP.adb.ap-hyderabad-1.oraclecloudapps.com/ords/sql-developer"
+              }
+            ],
+            "cpu_core_count": 0,
+            "customer_contacts": [],
+            "data_safe_status": "NOT_REGISTERED",
+            "data_storage_size_in_gb": 20,
+            "data_storage_size_in_tbs": null,
+            "database_edition": "",
+            "database_management_status": "",
+            "dataguard_region_type": "",
+            "db_name": "societyapp",
+            "db_tools_details": [
+              {
+                "compute_count": 0,
+                "is_enabled": true,
+                "max_idle_time_in_minutes": 0,
+                "name": "APEX"
+              },
+              {
+                "compute_count": 8,
+                "is_enabled": true,
+                "max_idle_time_in_minutes": 30,
+                "name": "DATA_TRANSFORMS"
+              },
+              {
+                "compute_count": 0,
+                "is_enabled": true,
+                "max_idle_time_in_minutes": 0,
+                "name": "DATABASE_ACTIONS"
+              },
+              {
+                "compute_count": 0,
+                "is_enabled": false,
+                "max_idle_time_in_minutes": 0,
+                "name": "DLA"
+              },
+              {
+                "compute_count": 8,
+                "is_enabled": true,
+                "max_idle_time_in_minutes": 60,
+                "name": "GRAPH_STUDIO"
+              },
+              {
+                "compute_count": 0,
+                "is_enabled": true,
+                "max_idle_time_in_minutes": 0,
+                "name": "MONGODB_API"
+              },
+              {
+                "compute_count": 8,
+                "is_enabled": true,
+                "max_idle_time_in_minutes": 60,
+                "name": "OML"
+              },
+              {
+                "compute_count": 0,
+                "is_enabled": true,
+                "max_idle_time_in_minutes": 0,
+                "name": "ORDS"
+              }
+            ],
+            "db_version": "19c",
+            "db_workload": "OLTP",
+            "defined_tags": {
+              "Oracle-Tags.CreatedBy": "default/tejaswi.toshita@gmail.com",
+              "Oracle-Tags.CreatedOn": "2026-01-01T20:47:45.628Z"
+            },
+            "disaster_recovery_region_type": "",
+            "disaster_recovery_type": null,
+            "display_name": "Society App Database",
+            "enable_delete_scheduled_operations": null,
+            "encryption_key": [
+              {
+                "arn_role": "",
+                "autonomous_database_provider": "ORACLE_MANAGED",
+                "certificate_directory_name": "",
+                "certificate_id": "",
+                "directory_name": "",
+                "external_id": "",
+                "key_arn": "",
+                "key_name": "",
+                "key_ring": "",
+                "kms_key_id": "",
+                "kms_rest_endpoint": "",
+                "location": "",
+                "okv_kms_key": "",
+                "okv_uri": "",
+                "project": "",
+                "service_endpoint_uri": "",
+                "vault_id": "",
+                "vault_uri": ""
+              }
+            ],
+            "encryption_key_history_entry": [
+              {
+                "encryption_key": [
+                  {
+                    "arn_role": "",
+                    "autonomous_database_provider": "ORACLE_MANAGED",
+                    "certificate_directory_name": "",
+                    "certificate_id": "",
+                    "directory_name": "",
+                    "external_id": "",
+                    "key_arn": "",
+                    "key_name": "",
+                    "key_ring": "",
+                    "kms_key_id": "",
+                    "kms_rest_endpoint": "",
+                    "location": "",
+                    "okv_kms_key": "",
+                    "okv_uri": "",
+                    "project": "",
+                    "service_endpoint_uri": "",
+                    "vault_id": "",
+                    "vault_uri": ""
+                  }
+                ],
+                "time_activated": "2026-01-01 20:48:37.067 +0000 UTC"
+              }
+            ],
+            "failed_data_recovery_in_seconds": null,
+            "freeform_tags": {},
+            "id": "ocid1.autonomousdatabase.oc1.ap-hyderabad-1.anuhsljrbeed5hqaz3wwulk3v2244rs2oszmbjyhfqsf4d7v3plmsmfavqka",
+            "in_memory_area_in_gbs": null,
+            "in_memory_percentage": null,
+            "infrastructure_type": "",
+            "is_access_control_enabled": null,
+            "is_auto_scaling_enabled": false,
+            "is_auto_scaling_for_storage_enabled": false,
+            "is_backup_retention_locked": false,
+            "is_data_guard_enabled": false,
+            "is_dedicated": false,
+            "is_dev_tier": null,
+            "is_disable_db_version_upgrade_schedule": null,
+            "is_disconnect_peer": null,
+            "is_free_tier": true,
+            "is_local_data_guard_enabled": false,
+            "is_mtls_connection_required": true,
+            "is_preview": false,
+            "is_preview_version_with_service_terms_accepted": null,
+            "is_reconnect_clone_enabled": false,
+            "is_refreshable_clone": null,
+            "is_remote_data_guard_enabled": false,
+            "is_replicate_automatic_backups": null,
+            "is_schedule_db_version_upgrade_to_earliest": null,
+            "is_shrink_only": null,
+            "key_history_entry": [
+              {
+                "id": "ORACLE_MANAGED_KEY",
+                "kms_key_version_id": "",
+                "time_activated": "2026-01-01 20:48:37.067 +0000 UTC",
+                "vault_id": ""
+              }
+            ],
+            "key_store_id": null,
+            "key_store_wallet_name": null,
+            "key_version_id": null,
+            "kms_key_id": "ORACLE_MANAGED_KEY",
+            "kms_key_lifecycle_details": null,
+            "kms_key_version_id": null,
+            "license_model": "LICENSE_INCLUDED",
+            "lifecycle_details": null,
+            "local_adg_auto_failover_max_data_loss_limit": null,
+            "local_disaster_recovery_type": "",
+            "local_standby_db": [],
+            "long_term_backup_schedule": [],
+            "maintenance_target_component": "Database",
+            "max_cpu_core_count": null,
+            "memory_per_compute_unit_in_gbs": null,
+            "memory_per_oracle_compute_unit_in_gbs": null,
+            "ncharacter_set": "AL16UTF16",
+            "net_services_architecture": "",
+            "next_long_term_backup_time_stamp": null,
+            "nsg_ids": [],
+            "ocpu_count": null,
+            "open_mode": "READ_WRITE",
+            "operations_insights_status": "NOT_ENABLED",
+            "peer_db_id": null,
+            "peer_db_ids": [],
+            "permission_level": "UNRESTRICTED",
+            "private_endpoint": null,
+            "private_endpoint_ip": null,
+            "private_endpoint_label": null,
+            "provisionable_cpus": [],
+            "public_connection_urls": [],
+            "public_endpoint": null,
+            "refreshable_mode": "",
+            "refreshable_status": "",
+            "remote_disaster_recovery_configuration": [],
+            "remote_disaster_recovery_type": null,
+            "resource_pool_leader_id": null,
+            "resource_pool_summary": [
+              {
+                "available_compute_capacity": 0,
+                "is_disabled": true,
+                "pool_size": 0,
+                "total_compute_capacity": 0
+              }
+            ],
+            "role": "",
+            "rotate_key_trigger": null,
+            "scheduled_operations": [],
+            "secret_id": null,
+            "secret_version_number": null,
+            "security_attributes": {},
+            "service_console_url": null,
+            "shrink_adb_trigger": null,
+            "source": null,
+            "source_id": null,
+            "standby_db": [],
+            "standby_whitelisted_ips": [],
+            "state": "AVAILABLE",
+            "subnet_id": null,
+            "subscription_id": null,
+            "supported_regions_to_clone_to": [
+              "BOM",
+              "SIN",
+              "FRA",
+              "NRT",
+              "PHX",
+              "IAD",
+              "SYD",
+              "KIX",
+              "MEL",
+              "CWL",
+              "ORD",
+              "SJC",
+              "AMS",
+              "LHR",
+              "YUL",
+              "YYZ"
+            ],
+            "switchover_to": null,
+            "switchover_to_remote_peer_id": null,
+            "system_tags": {
+              "orcl-cloud.free-tier-retained": "true"
+            },
+            "time_created": "2026-01-01 20:47:45.653 +0000 UTC",
+            "time_data_guard_role_changed": null,
+            "time_deletion_of_free_autonomous_database": null,
+            "time_disaster_recovery_role_changed": null,
+            "time_earliest_available_db_version_upgrade": "2026-01-01 21:20:00 +0000 UTC",
+            "time_latest_available_db_version_upgrade": "2026-01-31 20:50:00 +0000 UTC",
+            "time_local_data_guard_enabled": null,
+            "time_maintenance_begin": "2026-01-09 21:00:00 +0000 UTC",
+            "time_maintenance_end": "2026-01-09 23:00:00 +0000 UTC",
+            "time_of_auto_refresh_start": null,
+            "time_of_joining_resource_pool": null,
+            "time_of_last_failover": null,
+            "time_of_last_refresh": null,
+            "time_of_last_refresh_point": null,
+            "time_of_last_switchover": null,
+            "time_of_next_refresh": null,
+            "time_reclamation_of_free_autonomous_database": null,
+            "time_scheduled_db_version_upgrade": null,
+            "time_undeleted": null,
+            "time_until_reconnect_clone_enabled": null,
+            "timestamp": null,
+            "total_backup_storage_size_in_gbs": 0,
+            "use_latest_available_backup_time_stamp": null,
+            "used_data_storage_size_in_gbs": null,
+            "used_data_storage_size_in_tbs": null,
+            "vanity_connection_urls": [],
+            "vanity_url_details": [
+              {
+                "api_gateway_id": "",
+                "is_disabled": true,
+                "vanity_url_host_name": ""
+              }
+            ],
+            "vault_id": null,
+            "whitelisted_ips": []
+          },
+          "sensitive_attributes": []
+        }
+      ]
+    },
+    {
+      "mode": "data",
+      "type": "oci_identity_availability_domains",
+      "name": "ads",
+      "provider": "provider[\"registry.terraform.io/hashicorp/oci\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "availability_domains": [
+              {
+                "compartment_id": "ocid1.compartment.oc1..aaaaaaaa5zbgk63buau7eukjy7djkyiiky7ayfsjm27vvht2qlkgr3kgj7za",
+                "id": "ocid1.availabilitydomain.oc1..aaaaaaaaudalteydacaoxnhwwi3nguelck32h66itn6wztq4akomwt7cxmzq",
+                "name": "taDC:AP-HYDERABAD-1-AD-1"
+              }
+            ],
+            "compartment_id": "ocid1.compartment.oc1..aaaaaaaa5zbgk63buau7eukjy7djkyiiky7ayfsjm27vvht2qlkgr3kgj7za",
+            "filter": null,
+            "id": "IdentityAvailabilityDomainsDataSource-305460146"
+          },
+          "sensitive_attributes": []
+        }
+      ]
+    },
+    {
+      "mode": "data",
+      "type": "oci_objectstorage_namespace",
+      "name": "user_namespace",
+      "provider": "provider[\"registry.terraform.io/hashicorp/oci\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "compartment_id": "ocid1.compartment.oc1..aaaaaaaa5zbgk63buau7eukjy7djkyiiky7ayfsjm27vvht2qlkgr3kgj7za",
+            "id": "ObjectStorageNamespaceDataSource-305460146",
+            "namespace": "axhkwnkpr4cl"
+          },
+          "sensitive_attributes": []
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "oci_artifacts_container_repository",
+      "name": "backend_repository",
+      "provider": "provider[\"registry.terraform.io/hashicorp/oci\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "billable_size_in_gbs": "0",
+            "compartment_id": "ocid1.compartment.oc1..aaaaaaaa5zbgk63buau7eukjy7djkyiiky7ayfsjm27vvht2qlkgr3kgj7za",
+            "created_by": "ocid1.user.oc1..aaaaaaaabywefeuujcos76rt5mpea2ywut3qxcbsan65hjcw3cpwiycmp6ya",
+            "defined_tags": {},
+            "display_name": "societyapp-backend",
+            "freeform_tags": {},
+            "id": "ocid1.containerrepo.oc1.ap-hyderabad-1.0.axhkwnkpr4cl.aaaaaaaa2xprkcpw2vgqumt5b57mc6mizkm2fkvzlmz6mqzpmmymxqwtnqga",
+            "image_count": 3,
+            "is_immutable": false,
+            "is_public": false,
+            "layer_count": 12,
+            "layers_size_in_bytes": "127775740",
+            "namespace": "axhkwnkpr4cl",
+            "readme": [],
+            "state": "AVAILABLE",
+            "system_tags": {},
+            "time_created": "2026-01-01 20:47:12.246 +0000 UTC",
+            "time_last_pushed": "2026-01-01 21:05:20.568 +0000 UTC",
+            "timeouts": null
+          },
+          "sensitive_attributes": [],
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxMjAwMDAwMDAwMDAwLCJkZWxldGUiOjEyMDAwMDAwMDAwMDAsInVwZGF0ZSI6MTIwMDAwMDAwMDAwMH19"
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "oci_container_instances_container_instance",
+      "name": "backend_instance",
+      "provider": "provider[\"registry.terraform.io/hashicorp/oci\"]",
+      "instances": [
+        {
+          "status": "tainted",
+          "schema_version": 0,
+          "attributes": {
+            "availability_domain": "taDC:AP-HYDERABAD-1-AD-1",
+            "compartment_id": "ocid1.compartment.oc1..aaaaaaaa5zbgk63buau7eukjy7djkyiiky7ayfsjm27vvht2qlkgr3kgj7za",
+            "container_count": 1,
+            "container_restart_policy": "ALWAYS",
+            "containers": [
+              {
+                "arguments": [],
+                "availability_domain": "taDC:AP-HYDERABAD-1-AD-1",
+                "command": [],
+                "compartment_id": "ocid1.compartment.oc1..aaaaaaaa5zbgk63buau7eukjy7djkyiiky7ayfsjm27vvht2qlkgr3kgj7za",
+                "container_id": "ocid1.computecontainer.oc1.ap-hyderabad-1.anuhsljrbeed5hqalrvjglvhbl6xmnfalbspddw3jsmcr5nwuvpdjtrol3ca",
+                "container_instance_id": "ocid1.computecontainerinstance.oc1.ap-hyderabad-1.anuhsljrbeed5hqalp3d6nqdz2lnaulxkv6osuvg3ob6nemrdfypc2p2a6xq",
+                "defined_tags": {
+                  "Oracle-Tags.CreatedBy": "default/tejaswi.toshita@gmail.com",
+                  "Oracle-Tags.CreatedOn": "2026-01-01T21:06:42.368Z"
+                },
+                "display_name": "backend",
+                "environment_variables": {
+                  "DATABASE_URL": "postgresql://ADMIN:3X}hr7$pZqm9NJ1U@(description= (retry_count=20)(retry_delay=3)(address=(protocol=tcps)(port=1522)(host=adb.ap-hyderabad-1.oraclecloud.com))(connect_data=(service_name=ged44a95a23343b_societyapp_high.adb.oraclecloud.com))(security=(ssl_server_dn_match=yes)))?sslmode=require",
+                  "GOOGLE_CLIENT_ID": "",
+                  "GOOGLE_CLIENT_SECRET": "",
+                  "RAZORPAY_KEY_ID": "rzp_test_RvpkwiC6yhU9xX",
+                  "RAZORPAY_KEY_SECRET": "6xv7GQand8D1ROn0kqMaq1gD",
+                  "SECRET_KEY": "KM1and8D1ROn0kqMaq1gD4Chorusapp789678"
+                },
+                "exit_code": 0,
+                "fault_domain": "",
+                "freeform_tags": {},
+                "health_checks": [],
+                "image_url": "ap-hyderabad-1.ocir.io/axhkwnkpr4cl/societyapp-backend:latest",
+                "is_resource_principal_disabled": false,
+                "lifecycle_details": "UNRECOGNIZED",
+                "resource_config": [
+                  {
+                    "memory_limit_in_gbs": 2,
+                    "vcpus_limit": 1
+                  }
+                ],
+                "security_context": [
+                  {
+                    "capabilities": [],
+                    "is_non_root_user_check_enabled": false,
+                    "is_root_file_system_readonly": false,
+                    "run_as_group": 0,
+                    "run_as_user": 0,
+                    "security_context_type": "LINUX"
+                  }
+                ],
+                "state": "FAILED",
+                "system_tags": {},
+                "time_created": "2026-01-01 21:06:42.608 +0000 UTC",
+                "time_terminated": "",
+                "time_updated": "2026-01-01 21:07:35.285 +0000 UTC",
+                "volume_mounts": [],
+                "working_directory": ""
+              }
+            ],
+            "defined_tags": {
+              "Oracle-Tags.CreatedBy": "default/tejaswi.toshita@gmail.com",
+              "Oracle-Tags.CreatedOn": "2026-01-01T21:06:42.368Z"
+            },
+            "display_name": "societyapp-backend",
+            "dns_config": [],
+            "fault_domain": null,
+            "freeform_tags": {},
+            "graceful_shutdown_timeout_in_seconds": "0",
+            "id": "ocid1.computecontainerinstance.oc1.ap-hyderabad-1.anuhsljrbeed5hqalp3d6nqdz2lnaulxkv6osuvg3ob6nemrdfypc2p2a6xq",
+            "image_pull_secrets": [],
+            "lifecycle_details": "Failed",
+            "shape": "CI.Standard.E4.Flex",
+            "shape_config": [
+              {
+                "memory_in_gbs": 2,
+                "networking_bandwidth_in_gbps": 1000,
+                "ocpus": 1,
+                "processor_description": "2.25 GHz AMD EPYC™ 7J13 (Milan)"
+              }
+            ],
+            "state": "FAILED",
+            "system_tags": {},
+            "time_created": "2026-01-01 21:06:42.619 +0000 UTC",
+            "time_updated": "2026-01-01 21:07:35.266 +0000 UTC",
+            "timeouts": null,
+            "vnics": [
+              {
+                "defined_tags": null,
+                "display_name": "",
+                "freeform_tags": null,
+                "hostname_label": "",
+                "is_public_ip_assigned": null,
+                "nsg_ids": null,
+                "private_ip": "",
+                "skip_source_dest_check": null,
+                "subnet_id": null,
+                "vnic_id": ""
+              }
+            ],
+            "volume_count": 0,
+            "volumes": []
+          },
+          "sensitive_attributes": [
+            [
+              {
+                "type": "get_attr",
+                "value": "containers"
+              },
+              {
+                "type": "index",
+                "value": {
+                  "value": 0,
+                  "type": "number"
+                }
+              },
+              {
+                "type": "get_attr",
+                "value": "environment_variables"
+              },
+              {
+                "type": "index",
+                "value": {
+                  "value": "DATABASE_URL",
+                  "type": "string"
+                }
+              }
+            ],
+            [
+              {
+                "type": "get_attr",
+                "value": "containers"
+              },
+              {
+                "type": "index",
+                "value": {
+                  "value": 0,
+                  "type": "number"
+                }
+              },
+              {
+                "type": "get_attr",
+                "value": "environment_variables"
+              },
+              {
+                "type": "index",
+                "value": {
+                  "value": "GOOGLE_CLIENT_ID",
+                  "type": "string"
+                }
+              }
+            ],
+            [
+              {
+                "type": "get_attr",
+                "value": "containers"
+              },
+              {
+                "type": "index",
+                "value": {
+                  "value": 0,
+                  "type": "number"
+                }
+              },
+              {
+                "type": "get_attr",
+                "value": "environment_variables"
+              },
+              {
+                "type": "index",
+                "value": {
+                  "value": "GOOGLE_CLIENT_SECRET",
+                  "type": "string"
+                }
+              }
+            ],
+            [
+              {
+                "type": "get_attr",
+                "value": "containers"
+              },
+              {
+                "type": "index",
+                "value": {
+                  "value": 0,
+                  "type": "number"
+                }
+              },
+              {
+                "type": "get_attr",
+                "value": "environment_variables"
+              },
+              {
+                "type": "index",
+                "value": {
+                  "value": "RAZORPAY_KEY_ID",
+                  "type": "string"
+                }
+              }
+            ],
+            [
+              {
+                "type": "get_attr",
+                "value": "containers"
+              },
+              {
+                "type": "index",
+                "value": {
+                  "value": 0,
+                  "type": "number"
+                }
+              },
+              {
+                "type": "get_attr",
+                "value": "environment_variables"
+              },
+              {
+                "type": "index",
+                "value": {
+                  "value": "RAZORPAY_KEY_SECRET",
+                  "type": "string"
+                }
+              }
+            ],
+            [
+              {
+                "type": "get_attr",
+                "value": "containers"
+              },
+              {
+                "type": "index",
+                "value": {
+                  "value": 0,
+                  "type": "number"
+                }
+              },
+              {
+                "type": "get_attr",
+                "value": "environment_variables"
+              },
+              {
+                "type": "index",
+                "value": {
+                  "value": "SECRET_KEY",
+                  "type": "string"
+                }
+              }
+            ]
+          ],
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxMjAwMDAwMDAwMDAwLCJkZWxldGUiOjEyMDAwMDAwMDAwMDAsInVwZGF0ZSI6MTIwMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "data.oci_core_subnets.existing_subnets",
+            "data.oci_core_vcns.existing_vcns",
+            "data.oci_identity_availability_domains.ads",
+            "data.oci_objectstorage_namespace.user_namespace",
+            "oci_artifacts_container_repository.backend_repository",
+            "oci_core_internet_gateway.backend_igw",
+            "oci_core_route_table.backend_route_table",
+            "oci_core_security_list.backend_security_list",
+            "oci_core_subnet.backend_public_subnet",
+            "oci_core_vcn.backend_vcn",
+            "oci_database_autonomous_database.backend_db",
+            "random_password.db_password"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "oci_core_internet_gateway",
+      "name": "backend_igw",
+      "provider": "provider[\"registry.terraform.io/hashicorp/oci\"]",
+      "instances": [
+        {
+          "index_key": 0,
+          "schema_version": 0,
+          "attributes": {
+            "compartment_id": "ocid1.compartment.oc1..aaaaaaaa5zbgk63buau7eukjy7djkyiiky7ayfsjm27vvht2qlkgr3kgj7za",
+            "defined_tags": {
+              "Oracle-Tags.CreatedBy": "default/tejaswi.toshita@gmail.com",
+              "Oracle-Tags.CreatedOn": "2026-01-01T21:06:37.777Z"
+            },
+            "display_name": "societyapp-igw",
+            "enabled": true,
+            "freeform_tags": {},
+            "id": "ocid1.internetgateway.oc1.ap-hyderabad-1.aaaaaaaaoj2a47xpq4upyl2gqcne7vd3qdx3s5emxa3boppvarwl6wyc3rqa",
+            "route_table_id": null,
+            "state": "AVAILABLE",
+            "time_created": "2026-01-01 21:06:37.798 +0000 UTC",
+            "timeouts": null,
+            "vcn_id": "ocid1.vcn.oc1.ap-hyderabad-1.amaaaaaabeed5hqav7p7zxhwfzng7rasktvprdf3taxn5gtekqt74xnjhv2a"
+          },
+          "sensitive_attributes": [],
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxMjAwMDAwMDAwMDAwLCJkZWxldGUiOjEyMDAwMDAwMDAwMDAsInVwZGF0ZSI6MTIwMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "data.oci_core_vcns.existing_vcns",
+            "oci_core_vcn.backend_vcn"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "oci_core_route_table",
+      "name": "backend_route_table",
+      "provider": "provider[\"registry.terraform.io/hashicorp/oci\"]",
+      "instances": [
+        {
+          "index_key": 0,
+          "schema_version": 0,
+          "attributes": {
+            "compartment_id": "ocid1.compartment.oc1..aaaaaaaa5zbgk63buau7eukjy7djkyiiky7ayfsjm27vvht2qlkgr3kgj7za",
+            "defined_tags": {
+              "Oracle-Tags.CreatedBy": "default/tejaswi.toshita@gmail.com",
+              "Oracle-Tags.CreatedOn": "2026-01-01T21:06:38.186Z"
+            },
+            "display_name": "societyapp-route-table",
+            "freeform_tags": {},
+            "id": "ocid1.routetable.oc1.ap-hyderabad-1.aaaaaaaarnq3e5mijrh76gmgqefxvrhreyjnvuguabnudkasg35rpzokvemq",
+            "route_rules": [
+              {
+                "cidr_block": "",
+                "description": "",
+                "destination": "0.0.0.0/0",
+                "destination_type": "CIDR_BLOCK",
+                "network_entity_id": "ocid1.internetgateway.oc1.ap-hyderabad-1.aaaaaaaaoj2a47xpq4upyl2gqcne7vd3qdx3s5emxa3boppvarwl6wyc3rqa",
+                "route_type": "STATIC"
+              }
+            ],
+            "state": "AVAILABLE",
+            "time_created": "2026-01-01 21:06:38.204 +0000 UTC",
+            "timeouts": null,
+            "vcn_id": "ocid1.vcn.oc1.ap-hyderabad-1.amaaaaaabeed5hqav7p7zxhwfzng7rasktvprdf3taxn5gtekqt74xnjhv2a"
+          },
+          "sensitive_attributes": [],
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxMjAwMDAwMDAwMDAwLCJkZWxldGUiOjEyMDAwMDAwMDAwMDAsInVwZGF0ZSI6MTIwMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "data.oci_core_vcns.existing_vcns",
+            "oci_core_internet_gateway.backend_igw",
+            "oci_core_vcn.backend_vcn"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "oci_core_security_list",
+      "name": "backend_security_list",
+      "provider": "provider[\"registry.terraform.io/hashicorp/oci\"]",
+      "instances": [
+        {
+          "index_key": 0,
+          "schema_version": 0,
+          "attributes": {
+            "compartment_id": "ocid1.compartment.oc1..aaaaaaaa5zbgk63buau7eukjy7djkyiiky7ayfsjm27vvht2qlkgr3kgj7za",
+            "defined_tags": {
+              "Oracle-Tags.CreatedBy": "default/tejaswi.toshita@gmail.com",
+              "Oracle-Tags.CreatedOn": "2026-01-01T21:06:37.848Z"
+            },
+            "display_name": "societyapp-security-list",
+            "egress_security_rules": [
+              {
+                "description": "",
+                "destination": "0.0.0.0/0",
+                "destination_type": "CIDR_BLOCK",
+                "icmp_options": [],
+                "protocol": "all",
+                "stateless": false,
+                "tcp_options": [],
+                "udp_options": []
+              }
+            ],
+            "freeform_tags": {},
+            "id": "ocid1.securitylist.oc1.ap-hyderabad-1.aaaaaaaa5744nnkdo4wxj4vkxeqa4be7vwgfchmwrsnmtmpr6u4skwecfrxq",
+            "ingress_security_rules": [
+              {
+                "description": "",
+                "icmp_options": [],
+                "protocol": "6",
+                "source": "0.0.0.0/0",
+                "source_type": "CIDR_BLOCK",
+                "stateless": false,
+                "tcp_options": [
+                  {
+                    "max": 443,
+                    "min": 443,
+                    "source_port_range": []
+                  }
+                ],
+                "udp_options": []
+              },
+              {
+                "description": "",
+                "icmp_options": [],
+                "protocol": "6",
+                "source": "0.0.0.0/0",
+                "source_type": "CIDR_BLOCK",
+                "stateless": false,
+                "tcp_options": [
+                  {
+                    "max": 8000,
+                    "min": 8000,
+                    "source_port_range": []
+                  }
+                ],
+                "udp_options": []
+              }
+            ],
+            "state": "AVAILABLE",
+            "time_created": "2026-01-01 21:06:37.869 +0000 UTC",
+            "timeouts": null,
+            "vcn_id": "ocid1.vcn.oc1.ap-hyderabad-1.amaaaaaabeed5hqav7p7zxhwfzng7rasktvprdf3taxn5gtekqt74xnjhv2a"
+          },
+          "sensitive_attributes": [],
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxMjAwMDAwMDAwMDAwLCJkZWxldGUiOjEyMDAwMDAwMDAwMDAsInVwZGF0ZSI6MTIwMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "data.oci_core_vcns.existing_vcns",
+            "oci_core_vcn.backend_vcn"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "oci_core_subnet",
+      "name": "backend_public_subnet",
+      "provider": "provider[\"registry.terraform.io/hashicorp/oci\"]",
+      "instances": [
+        {
+          "index_key": 0,
+          "schema_version": 0,
+          "attributes": {
+            "availability_domain": null,
+            "cidr_block": "10.0.1.0/24",
+            "compartment_id": "ocid1.compartment.oc1..aaaaaaaa5zbgk63buau7eukjy7djkyiiky7ayfsjm27vvht2qlkgr3kgj7za",
+            "defined_tags": {
+              "Oracle-Tags.CreatedBy": "default/tejaswi.toshita@gmail.com",
+              "Oracle-Tags.CreatedOn": "2026-01-01T21:06:38.572Z"
+            },
+            "dhcp_options_id": "ocid1.dhcpoptions.oc1.ap-hyderabad-1.aaaaaaaakyfzdyf4zwvqipcmxfr6csu6ypn4jrcygnhh7kvirc7bqpg7toma",
+            "display_name": "societyapp-public-subnet",
+            "dns_label": "public",
+            "freeform_tags": {},
+            "id": "ocid1.subnet.oc1.ap-hyderabad-1.aaaaaaaar6meihu7a3wuwrftjkocbrt7g67dpwj27qmqcfrhnghexasefkjq",
+            "ipv4cidr_blocks": [
+              "10.0.1.0/24"
+            ],
+            "ipv6cidr_block": null,
+            "ipv6cidr_blocks": [],
+            "ipv6virtual_router_ip": null,
+            "prohibit_internet_ingress": false,
+            "prohibit_public_ip_on_vnic": false,
+            "route_table_id": "ocid1.routetable.oc1.ap-hyderabad-1.aaaaaaaarnq3e5mijrh76gmgqefxvrhreyjnvuguabnudkasg35rpzokvemq",
+            "security_list_ids": [
+              "ocid1.securitylist.oc1.ap-hyderabad-1.aaaaaaaa5744nnkdo4wxj4vkxeqa4be7vwgfchmwrsnmtmpr6u4skwecfrxq"
+            ],
+            "state": "AVAILABLE",
+            "subnet_domain_name": "public.societyapp.oraclevcn.com",
+            "time_created": "2026-01-01 21:06:38.604 +0000 UTC",
+            "timeouts": null,
+            "vcn_id": "ocid1.vcn.oc1.ap-hyderabad-1.amaaaaaabeed5hqav7p7zxhwfzng7rasktvprdf3taxn5gtekqt74xnjhv2a",
+            "virtual_router_ip": "10.0.1.1",
+            "virtual_router_mac": "00:00:17:DD:E2:8A"
+          },
+          "sensitive_attributes": [],
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxMjAwMDAwMDAwMDAwLCJkZWxldGUiOjEyMDAwMDAwMDAwMDAsInVwZGF0ZSI6MTIwMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "data.oci_core_vcns.existing_vcns",
+            "oci_core_internet_gateway.backend_igw",
+            "oci_core_route_table.backend_route_table",
+            "oci_core_security_list.backend_security_list",
+            "oci_core_vcn.backend_vcn"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "oci_core_vcn",
+      "name": "backend_vcn",
+      "provider": "provider[\"registry.terraform.io/hashicorp/oci\"]",
+      "instances": [
+        {
+          "index_key": 0,
+          "schema_version": 0,
+          "attributes": {
+            "byoipv6cidr_blocks": [],
+            "byoipv6cidr_details": [],
+            "cidr_block": "10.0.0.0/16",
+            "cidr_blocks": [
+              "10.0.0.0/16"
+            ],
+            "compartment_id": "ocid1.compartment.oc1..aaaaaaaa5zbgk63buau7eukjy7djkyiiky7ayfsjm27vvht2qlkgr3kgj7za",
+            "default_dhcp_options_id": "ocid1.dhcpoptions.oc1.ap-hyderabad-1.aaaaaaaakyfzdyf4zwvqipcmxfr6csu6ypn4jrcygnhh7kvirc7bqpg7toma",
+            "default_route_table_id": "ocid1.routetable.oc1.ap-hyderabad-1.aaaaaaaa7lqrjg7zf5oifarbfpk4e3t2cwguxida3c637bwzmkkymxwpqlua",
+            "default_security_list_id": "ocid1.securitylist.oc1.ap-hyderabad-1.aaaaaaaagktktjubmt4rcmnfvgznbwjoywpsh34ebkw3cwch4ofcvu7dqwaq",
+            "defined_tags": {
+              "Oracle-Tags.CreatedBy": "default/tejaswi.toshita@gmail.com",
+              "Oracle-Tags.CreatedOn": "2026-01-01T21:06:37.290Z"
+            },
+            "display_name": "societyapp-vcn",
+            "dns_label": "societyapp",
+            "freeform_tags": {},
+            "id": "ocid1.vcn.oc1.ap-hyderabad-1.amaaaaaabeed5hqav7p7zxhwfzng7rasktvprdf3taxn5gtekqt74xnjhv2a",
+            "ipv6cidr_blocks": [],
+            "ipv6private_cidr_blocks": [],
+            "is_ipv6enabled": false,
+            "is_oracle_gua_allocation_enabled": null,
+            "security_attributes": {},
+            "state": "AVAILABLE",
+            "time_created": "2026-01-01 21:06:37.334 +0000 UTC",
+            "timeouts": null,
+            "vcn_domain_name": "societyapp.oraclevcn.com"
+          },
+          "sensitive_attributes": [],
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxMjAwMDAwMDAwMDAwLCJkZWxldGUiOjEyMDAwMDAwMDAwMDAsInVwZGF0ZSI6MTIwMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "data.oci_core_vcns.existing_vcns"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "oci_database_autonomous_database",
+      "name": "backend_db",
+      "provider": "provider[\"registry.terraform.io/hashicorp/oci\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "actual_used_data_storage_size_in_tbs": 0.004001796245574951,
+            "additional_attributes": {},
+            "admin_password": "3X}hr7$pZqm9NJ1U",
+            "allocated_storage_size_in_tbs": 0.0087890625,
+            "apex_details": [
+              {
+                "apex_version": "",
+                "ords_version": "25.4.0.344.1128"
+              }
+            ],
+            "are_primary_whitelisted_ips_used": null,
+            "auto_refresh_frequency_in_seconds": null,
+            "auto_refresh_point_lag_in_seconds": null,
+            "autonomous_container_database_id": null,
+            "autonomous_database_backup_id": null,
+            "autonomous_database_id": null,
+            "autonomous_maintenance_schedule_type": "REGULAR",
+            "availability_domain": "taDC:AP-HYDERABAD-1-AD-1",
+            "available_upgrade_versions": [
+              "23ai",
+              "26ai"
+            ],
+            "backup_config": [
+              {
+                "manual_backup_bucket_name": "",
+                "manual_backup_type": "NONE"
+              }
+            ],
+            "backup_retention_period_in_days": 60,
+            "byol_compute_count_limit": null,
+            "character_set": "AL32UTF8",
+            "clone_table_space_list": [],
+            "clone_type": "",
+            "cluster_placement_group_id": null,
+            "compartment_id": "ocid1.compartment.oc1..aaaaaaaa5zbgk63buau7eukjy7djkyiiky7ayfsjm27vvht2qlkgr3kgj7za",
+            "compute_count": 1,
+            "compute_model": "ECPU",
+            "connection_strings": [
+              {
+                "all_connection_strings": {
+                  "HIGH": "adb.ap-hyderabad-1.oraclecloud.com:1522/ged44a95a23343b_societyapp_high.adb.oraclecloud.com",
+                  "LOW": "adb.ap-hyderabad-1.oraclecloud.com:1522/ged44a95a23343b_societyapp_low.adb.oraclecloud.com",
+                  "MEDIUM": "adb.ap-hyderabad-1.oraclecloud.com:1522/ged44a95a23343b_societyapp_medium.adb.oraclecloud.com",
+                  "TP": "adb.ap-hyderabad-1.oraclecloud.com:1522/ged44a95a23343b_societyapp_tp.adb.oraclecloud.com",
+                  "TPURGENT": "adb.ap-hyderabad-1.oraclecloud.com:1522/ged44a95a23343b_societyapp_tpurgent.adb.oraclecloud.com"
+                },
+                "dedicated": "",
+                "high": "adb.ap-hyderabad-1.oraclecloud.com:1522/ged44a95a23343b_societyapp_high.adb.oraclecloud.com",
+                "low": "adb.ap-hyderabad-1.oraclecloud.com:1522/ged44a95a23343b_societyapp_low.adb.oraclecloud.com",
+                "medium": "adb.ap-hyderabad-1.oraclecloud.com:1522/ged44a95a23343b_societyapp_medium.adb.oraclecloud.com",
+                "profiles": [
+                  {
+                    "consumer_group": "HIGH",
+                    "display_name": "societyapp_high",
+                    "host_format": "FQDN",
+                    "is_regional": false,
+                    "protocol": "TCPS",
+                    "session_mode": "DIRECT",
+                    "syntax_format": "LONG",
+                    "tls_authentication": "MUTUAL",
+                    "value": "(description= (retry_count=20)(retry_delay=3)(address=(protocol=tcps)(port=1522)(host=adb.ap-hyderabad-1.oraclecloud.com))(connect_data=(service_name=ged44a95a23343b_societyapp_high.adb.oraclecloud.com))(security=(ssl_server_dn_match=yes)))"
+                  },
+                  {
+                    "consumer_group": "MEDIUM",
+                    "display_name": "societyapp_medium",
+                    "host_format": "FQDN",
+                    "is_regional": false,
+                    "protocol": "TCPS",
+                    "session_mode": "DIRECT",
+                    "syntax_format": "LONG",
+                    "tls_authentication": "MUTUAL",
+                    "value": "(description= (retry_count=20)(retry_delay=3)(address=(protocol=tcps)(port=1522)(host=adb.ap-hyderabad-1.oraclecloud.com))(connect_data=(service_name=ged44a95a23343b_societyapp_medium.adb.oraclecloud.com))(security=(ssl_server_dn_match=yes)))"
+                  },
+                  {
+                    "consumer_group": "LOW",
+                    "display_name": "societyapp_low",
+                    "host_format": "FQDN",
+                    "is_regional": false,
+                    "protocol": "TCPS",
+                    "session_mode": "DIRECT",
+                    "syntax_format": "LONG",
+                    "tls_authentication": "MUTUAL",
+                    "value": "(description= (retry_count=20)(retry_delay=3)(address=(protocol=tcps)(port=1522)(host=adb.ap-hyderabad-1.oraclecloud.com))(connect_data=(service_name=ged44a95a23343b_societyapp_low.adb.oraclecloud.com))(security=(ssl_server_dn_match=yes)))"
+                  },
+                  {
+                    "consumer_group": "TP",
+                    "display_name": "societyapp_tp",
+                    "host_format": "FQDN",
+                    "is_regional": false,
+                    "protocol": "TCPS",
+                    "session_mode": "DIRECT",
+                    "syntax_format": "LONG",
+                    "tls_authentication": "MUTUAL",
+                    "value": "(description= (retry_count=20)(retry_delay=3)(address=(protocol=tcps)(port=1522)(host=adb.ap-hyderabad-1.oraclecloud.com))(connect_data=(service_name=ged44a95a23343b_societyapp_tp.adb.oraclecloud.com))(security=(ssl_server_dn_match=yes)))"
+                  },
+                  {
+                    "consumer_group": "TPURGENT",
+                    "display_name": "societyapp_tpurgent",
+                    "host_format": "FQDN",
+                    "is_regional": false,
+                    "protocol": "TCPS",
+                    "session_mode": "DIRECT",
+                    "syntax_format": "LONG",
+                    "tls_authentication": "MUTUAL",
+                    "value": "(description= (retry_count=20)(retry_delay=3)(address=(protocol=tcps)(port=1522)(host=adb.ap-hyderabad-1.oraclecloud.com))(connect_data=(service_name=ged44a95a23343b_societyapp_tpurgent.adb.oraclecloud.com))(security=(ssl_server_dn_match=yes)))"
+                  }
+                ]
+              }
+            ],
+            "connection_urls": [
+              {
+                "apex_url": "https://GED44A95A23343B-SOCIETYAPP.adb.ap-hyderabad-1.oraclecloudapps.com/ords/apex",
+                "database_transforms_url": "https://GED44A95A23343B-SOCIETYAPP.adb.ap-hyderabad-1.oraclecloudapps.com/odi/",
+                "graph_studio_url": "https://GED44A95A23343B-SOCIETYAPP.adb.ap-hyderabad-1.oraclecloudapps.com/graphstudio/",
+                "machine_learning_notebook_url": "https://GED44A95A23343B-SOCIETYAPP.adb.ap-hyderabad-1.oraclecloudapps.com/oml/",
+                "machine_learning_user_management_url": "https://GED44A95A23343B-SOCIETYAPP.adb.ap-hyderabad-1.oraclecloudapps.com/omlusers/",
+                "mongo_db_url": "",
+                "ords_url": "https://GED44A95A23343B-SOCIETYAPP.adb.ap-hyderabad-1.oraclecloudapps.com/ords/",
+                "sql_dev_web_url": "https://GED44A95A23343B-SOCIETYAPP.adb.ap-hyderabad-1.oraclecloudapps.com/ords/sql-developer"
+              }
+            ],
+            "cpu_core_count": 0,
+            "customer_contacts": [],
+            "data_safe_status": "NOT_REGISTERED",
+            "data_storage_size_in_gb": 20,
+            "data_storage_size_in_tbs": 1,
+            "database_edition": "",
+            "database_management_status": "",
+            "dataguard_region_type": "",
+            "db_name": "societyapp",
+            "db_tools_details": [
+              {
+                "compute_count": 0,
+                "is_enabled": false,
+                "max_idle_time_in_minutes": 0,
+                "name": "DLA"
+              },
+              {
+                "compute_count": 0,
+                "is_enabled": true,
+                "max_idle_time_in_minutes": 0,
+                "name": "APEX"
+              },
+              {
+                "compute_count": 0,
+                "is_enabled": true,
+                "max_idle_time_in_minutes": 0,
+                "name": "DATABASE_ACTIONS"
+              },
+              {
+                "compute_count": 0,
+                "is_enabled": true,
+                "max_idle_time_in_minutes": 0,
+                "name": "MONGODB_API"
+              },
+              {
+                "compute_count": 0,
+                "is_enabled": true,
+                "max_idle_time_in_minutes": 0,
+                "name": "ORDS"
+              },
+              {
+                "compute_count": 8,
+                "is_enabled": true,
+                "max_idle_time_in_minutes": 30,
+                "name": "DATA_TRANSFORMS"
+              },
+              {
+                "compute_count": 8,
+                "is_enabled": true,
+                "max_idle_time_in_minutes": 60,
+                "name": "GRAPH_STUDIO"
+              },
+              {
+                "compute_count": 8,
+                "is_enabled": true,
+                "max_idle_time_in_minutes": 60,
+                "name": "OML"
+              }
+            ],
+            "db_version": "19c",
+            "db_workload": "OLTP",
+            "defined_tags": {
+              "Oracle-Tags.CreatedBy": "default/tejaswi.toshita@gmail.com",
+              "Oracle-Tags.CreatedOn": "2026-01-01T20:47:45.628Z"
+            },
+            "disaster_recovery_region_type": "",
+            "disaster_recovery_type": null,
+            "display_name": "Society App Database",
+            "enable_delete_scheduled_operations": null,
+            "encryption_key": [
+              {
+                "arn_role": "",
+                "autonomous_database_provider": "ORACLE_MANAGED",
+                "certificate_directory_name": "",
+                "certificate_id": "",
+                "directory_name": "",
+                "external_id": "",
+                "key_arn": "",
+                "key_name": "",
+                "key_ring": "",
+                "kms_key_id": "",
+                "kms_rest_endpoint": "",
+                "location": "",
+                "okv_kms_key": "",
+                "okv_uri": "",
+                "project": "",
+                "service_endpoint_uri": "",
+                "vault_id": "",
+                "vault_uri": ""
+              }
+            ],
+            "encryption_key_history_entry": [
+              {
+                "encryption_key": [
+                  {
+                    "arn_role": "",
+                    "autonomous_database_provider": "ORACLE_MANAGED",
+                    "certificate_directory_name": "",
+                    "certificate_id": "",
+                    "directory_name": "",
+                    "external_id": "",
+                    "key_arn": "",
+                    "key_name": "",
+                    "key_ring": "",
+                    "kms_key_id": "",
+                    "kms_rest_endpoint": "",
+                    "location": "",
+                    "okv_kms_key": "",
+                    "okv_uri": "",
+                    "project": "",
+                    "service_endpoint_uri": "",
+                    "vault_id": "",
+                    "vault_uri": ""
+                  }
+                ],
+                "time_activated": "2026-01-01 20:48:37.067 +0000 UTC"
+              }
+            ],
+            "failed_data_recovery_in_seconds": null,
+            "freeform_tags": {},
+            "id": "ocid1.autonomousdatabase.oc1.ap-hyderabad-1.anuhsljrbeed5hqaz3wwulk3v2244rs2oszmbjyhfqsf4d7v3plmsmfavqka",
+            "in_memory_area_in_gbs": null,
+            "in_memory_percentage": null,
+            "infrastructure_type": "",
+            "is_access_control_enabled": null,
+            "is_auto_scaling_enabled": false,
+            "is_auto_scaling_for_storage_enabled": false,
+            "is_backup_retention_locked": false,
+            "is_data_guard_enabled": false,
+            "is_dedicated": false,
+            "is_dev_tier": null,
+            "is_disable_db_version_upgrade_schedule": null,
+            "is_disconnect_peer": null,
+            "is_free_tier": true,
+            "is_local_data_guard_enabled": false,
+            "is_mtls_connection_required": true,
+            "is_preview": false,
+            "is_preview_version_with_service_terms_accepted": null,
+            "is_reconnect_clone_enabled": false,
+            "is_refreshable_clone": null,
+            "is_remote_data_guard_enabled": false,
+            "is_replicate_automatic_backups": null,
+            "is_schedule_db_version_upgrade_to_earliest": null,
+            "is_shrink_only": null,
+            "key_history_entry": [
+              {
+                "id": "ORACLE_MANAGED_KEY",
+                "kms_key_version_id": "",
+                "time_activated": "2026-01-01 20:48:37.067 +0000 UTC",
+                "vault_id": ""
+              }
+            ],
+            "key_store_id": null,
+            "key_store_wallet_name": null,
+            "key_version_id": null,
+            "kms_key_id": "ORACLE_MANAGED_KEY",
+            "kms_key_lifecycle_details": null,
+            "kms_key_version_id": null,
+            "license_model": "LICENSE_INCLUDED",
+            "lifecycle_details": null,
+            "local_adg_auto_failover_max_data_loss_limit": null,
+            "local_disaster_recovery_type": "",
+            "local_standby_db": [],
+            "long_term_backup_schedule": [],
+            "maintenance_target_component": "Database",
+            "max_cpu_core_count": null,
+            "memory_per_compute_unit_in_gbs": null,
+            "memory_per_oracle_compute_unit_in_gbs": null,
+            "ncharacter_set": "AL16UTF16",
+            "net_services_architecture": "",
+            "next_long_term_backup_time_stamp": null,
+            "nsg_ids": [],
+            "ocpu_count": null,
+            "open_mode": "READ_WRITE",
+            "operations_insights_status": "NOT_ENABLED",
+            "peer_db_id": null,
+            "peer_db_ids": [],
+            "permission_level": "UNRESTRICTED",
+            "private_endpoint": null,
+            "private_endpoint_ip": null,
+            "private_endpoint_label": null,
+            "provisionable_cpus": [],
+            "public_connection_urls": [],
+            "public_endpoint": null,
+            "refreshable_mode": null,
+            "refreshable_status": "",
+            "remote_disaster_recovery_configuration": [],
+            "remote_disaster_recovery_type": null,
+            "resource_pool_leader_id": null,
+            "resource_pool_summary": [
+              {
+                "available_compute_capacity": 0,
+                "is_disabled": true,
+                "pool_size": 0,
+                "total_compute_capacity": 0
+              }
+            ],
+            "role": "",
+            "rotate_key_trigger": null,
+            "scheduled_operations": [],
+            "secret_id": null,
+            "secret_version_number": null,
+            "security_attributes": {},
+            "service_console_url": null,
+            "shrink_adb_trigger": null,
+            "source": null,
+            "source_id": null,
+            "standby_db": [],
+            "standby_whitelisted_ips": [],
+            "state": "AVAILABLE",
+            "subnet_id": null,
+            "subscription_id": null,
+            "supported_regions_to_clone_to": [
+              "BOM",
+              "SIN",
+              "FRA",
+              "NRT",
+              "PHX",
+              "IAD",
+              "SYD",
+              "KIX",
+              "MEL",
+              "CWL",
+              "ORD",
+              "SJC",
+              "AMS",
+              "LHR",
+              "YUL",
+              "YYZ"
+            ],
+            "switchover_to": null,
+            "switchover_to_remote_peer_id": null,
+            "system_tags": {
+              "orcl-cloud.free-tier-retained": "true"
+            },
+            "time_created": "2026-01-01 20:47:45.653 +0000 UTC",
+            "time_data_guard_role_changed": null,
+            "time_deletion_of_free_autonomous_database": null,
+            "time_disaster_recovery_role_changed": null,
+            "time_earliest_available_db_version_upgrade": "2026-01-01 21:20:00 +0000 UTC",
+            "time_latest_available_db_version_upgrade": "2026-01-31 20:50:00 +0000 UTC",
+            "time_local_data_guard_enabled": null,
+            "time_maintenance_begin": "2026-01-09 21:00:00 +0000 UTC",
+            "time_maintenance_end": "2026-01-09 23:00:00 +0000 UTC",
+            "time_of_auto_refresh_start": null,
+            "time_of_joining_resource_pool": null,
+            "time_of_last_failover": null,
+            "time_of_last_refresh": null,
+            "time_of_last_refresh_point": null,
+            "time_of_last_switchover": null,
+            "time_of_next_refresh": null,
+            "time_reclamation_of_free_autonomous_database": null,
+            "time_scheduled_db_version_upgrade": null,
+            "time_undeleted": null,
+            "time_until_reconnect_clone_enabled": null,
+            "timeouts": null,
+            "timestamp": null,
+            "total_backup_storage_size_in_gbs": 0,
+            "use_latest_available_backup_time_stamp": null,
+            "used_data_storage_size_in_gbs": null,
+            "used_data_storage_size_in_tbs": null,
+            "vanity_connection_urls": [],
+            "vanity_url_details": [
+              {
+                "api_gateway_id": "",
+                "is_disabled": true,
+                "vanity_url_host_name": ""
+              }
+            ],
+            "vault_id": null,
+            "whitelisted_ips": []
+          },
+          "sensitive_attributes": [
+            [
+              {
+                "type": "get_attr",
+                "value": "admin_password"
+              }
+            ]
+          ],
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjo0MzIwMDAwMDAwMDAwMCwiZGVsZXRlIjo0MzIwMDAwMDAwMDAwMCwidXBkYXRlIjo0MzIwMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "random_password.db_password"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "oci_objectstorage_bucket",
+      "name": "frontend_bucket",
+      "provider": "provider[\"registry.terraform.io/hashicorp/oci\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "access_type": "ObjectRead",
+            "approximate_count": "8",
+            "approximate_size": "1463995",
+            "auto_tiering": "Disabled",
+            "bucket_id": "ocid1.bucket.oc1.ap-hyderabad-1.aaaaaaaa7rizksxnyadkvxjegty4bpxfmtecuw4cbneflnorn3etgmc6trja",
+            "compartment_id": "ocid1.compartment.oc1..aaaaaaaa5zbgk63buau7eukjy7djkyiiky7ayfsjm27vvht2qlkgr3kgj7za",
+            "created_by": "ocid1.user.oc1..aaaaaaaabywefeuujcos76rt5mpea2ywut3qxcbsan65hjcw3cpwiycmp6ya",
+            "defined_tags": {
+              "Oracle-Tags.CreatedBy": "default/tejaswi.toshita@gmail.com",
+              "Oracle-Tags.CreatedOn": "2026-01-01T20:24:02.012Z"
+            },
+            "etag": "1d6cce7c-ba70-45bf-9bd5-feb44bacd352",
+            "freeform_tags": {},
+            "id": "n/axhkwnkpr4cl/b/tejaswi-app-frontend",
+            "is_read_only": false,
+            "kms_key_id": null,
+            "metadata": {},
+            "name": "tejaswi-app-frontend",
+            "namespace": "axhkwnkpr4cl",
+            "object_events_enabled": false,
+            "object_lifecycle_policy_etag": null,
+            "replication_enabled": false,
+            "retention_rules": [],
+            "storage_tier": "Standard",
+            "time_created": "2026-01-01 20:24:02.02 +0000 UTC",
+            "timeouts": null,
+            "versioning": "Disabled"
+          },
+          "sensitive_attributes": [],
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxMjAwMDAwMDAwMDAwLCJkZWxldGUiOjEyMDAwMDAwMDAwMDAsInVwZGF0ZSI6MTIwMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "data.oci_objectstorage_namespace.user_namespace"
+          ],
+          "create_before_destroy": true
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "oci_objectstorage_object",
+      "name": "upload_frontend",
+      "provider": "provider[\"registry.terraform.io/hashicorp/oci\"]",
+      "instances": [
+        {
+          "index_key": "asset-manifest.json",
+          "schema_version": 0,
+          "attributes": {
+            "bucket": "tejaswi-app-frontend",
+            "cache_control": null,
+            "content": null,
+            "content_disposition": null,
+            "content_encoding": null,
+            "content_language": null,
+            "content_length": "374",
+            "content_md5": "QDN6PIlw2KPpvYiAj9IGWA==",
+            "content_type": "application/json",
+            "delete_all_object_versions": false,
+            "id": "n/axhkwnkpr4cl/b/tejaswi-app-frontend/o/asset-manifest.json",
+            "metadata": {},
+            "namespace": "axhkwnkpr4cl",
+            "object": "asset-manifest.json",
+            "opc_sse_kms_key_id": null,
+            "source": "./frontend/build/asset-manifest.json 2026-01-02 02:04:38.794338818 +0530 IST",
+            "source_uri_details": [],
+            "state": "COMPLETED",
+            "storage_tier": "Standard",
+            "timeouts": null,
+            "version_id": "77ce78a3-819b-4454-a880-16a559c387a5",
+            "work_request_id": ""
+          },
+          "sensitive_attributes": [],
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxMjAwMDAwMDAwMDAwLCJkZWxldGUiOjEyMDAwMDAwMDAwMDAsInVwZGF0ZSI6MTIwMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "data.oci_objectstorage_namespace.user_namespace",
+            "oci_objectstorage_bucket.frontend_bucket"
+          ]
+        },
+        {
+          "index_key": "manifest.json",
+          "schema_version": 0,
+          "attributes": {
+            "bucket": "tejaswi-app-frontend",
+            "cache_control": null,
+            "content": null,
+            "content_disposition": null,
+            "content_encoding": null,
+            "content_language": null,
+            "content_length": "608",
+            "content_md5": "IUi/0ncp7tgYP/cKXfz+iw==",
+            "content_type": "application/json",
+            "delete_all_object_versions": false,
+            "id": "n/axhkwnkpr4cl/b/tejaswi-app-frontend/o/manifest.json",
+            "metadata": {},
+            "namespace": "axhkwnkpr4cl",
+            "object": "manifest.json",
+            "opc_sse_kms_key_id": null,
+            "source": "./frontend/build/manifest.json 2026-01-02 02:04:34.709759969 +0530 IST",
+            "source_uri_details": [],
+            "state": "COMPLETED",
+            "storage_tier": "Standard",
+            "timeouts": null,
+            "version_id": "206ef98d-7238-4cf4-9d41-164cc8550983",
+            "work_request_id": ""
+          },
+          "sensitive_attributes": [],
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxMjAwMDAwMDAwMDAwLCJkZWxldGUiOjEyMDAwMDAwMDAwMDAsInVwZGF0ZSI6MTIwMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "data.oci_objectstorage_namespace.user_namespace",
+            "oci_objectstorage_bucket.frontend_bucket"
+          ]
+        },
+        {
+          "index_key": "static/css/main.0866ccd2.css",
+          "schema_version": 0,
+          "attributes": {
+            "bucket": "tejaswi-app-frontend",
+            "cache_control": null,
+            "content": null,
+            "content_disposition": null,
+            "content_encoding": null,
+            "content_language": null,
+            "content_length": "27726",
+            "content_md5": "Rju/sO2cVZHuIDxOGHZ/sQ==",
+            "content_type": "text/css",
+            "delete_all_object_versions": false,
+            "id": "n/axhkwnkpr4cl/b/tejaswi-app-frontend/o/static%2Fcss%2Fmain.0866ccd2.css",
+            "metadata": {},
+            "namespace": "axhkwnkpr4cl",
+            "object": "static/css/main.0866ccd2.css",
+            "opc_sse_kms_key_id": null,
+            "source": "./frontend/build/static/css/main.0866ccd2.css 2026-01-02 02:04:38.797310563 +0530 IST",
+            "source_uri_details": [],
+            "state": "COMPLETED",
+            "storage_tier": "Standard",
+            "timeouts": null,
+            "version_id": "ce1422e7-6888-4ec1-9f64-ca5e0101f54c",
+            "work_request_id": ""
+          },
+          "sensitive_attributes": [],
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxMjAwMDAwMDAwMDAwLCJkZWxldGUiOjEyMDAwMDAwMDAwMDAsInVwZGF0ZSI6MTIwMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "data.oci_objectstorage_namespace.user_namespace",
+            "oci_objectstorage_bucket.frontend_bucket"
+          ]
+        },
+        {
+          "index_key": "static/css/main.0866ccd2.css.map",
+          "schema_version": 0,
+          "attributes": {
+            "bucket": "tejaswi-app-frontend",
+            "cache_control": null,
+            "content": null,
+            "content_disposition": null,
+            "content_encoding": null,
+            "content_language": null,
+            "content_length": "58058",
+            "content_md5": "Goire8H3dMuhEBIHDO2efg==",
+            "content_type": "application/json",
+            "delete_all_object_versions": false,
+            "id": "n/axhkwnkpr4cl/b/tejaswi-app-frontend/o/static%2Fcss%2Fmain.0866ccd2.css.map",
+            "metadata": {},
+            "namespace": "axhkwnkpr4cl",
+            "object": "static/css/main.0866ccd2.css.map",
+            "opc_sse_kms_key_id": null,
+            "source": "./frontend/build/static/css/main.0866ccd2.css.map 2026-01-02 02:04:38.797308855 +0530 IST",
+            "source_uri_details": [],
+            "state": "COMPLETED",
+            "storage_tier": "Standard",
+            "timeouts": null,
+            "version_id": "0b385072-2175-4680-8e04-56de7d5825d4",
+            "work_request_id": ""
+          },
+          "sensitive_attributes": [],
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxMjAwMDAwMDAwMDAwLCJkZWxldGUiOjEyMDAwMDAwMDAwMDAsInVwZGF0ZSI6MTIwMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "data.oci_objectstorage_namespace.user_namespace",
+            "oci_objectstorage_bucket.frontend_bucket"
+          ]
+        },
+        {
+          "index_key": "static/js/main.1fbf6e35.js",
+          "schema_version": 0,
+          "attributes": {
+            "bucket": "tejaswi-app-frontend",
+            "cache_control": null,
+            "content": null,
+            "content_disposition": null,
+            "content_encoding": null,
+            "content_language": null,
+            "content_length": "257070",
+            "content_md5": "jierjYLcqhJrUmVn0xP18Q==",
+            "content_type": "application/javascript",
+            "delete_all_object_versions": false,
+            "id": "n/axhkwnkpr4cl/b/tejaswi-app-frontend/o/static%2Fjs%2Fmain.1fbf6e35.js",
+            "metadata": {},
+            "namespace": "axhkwnkpr4cl",
+            "object": "static/js/main.1fbf6e35.js",
+            "opc_sse_kms_key_id": null,
+            "source": "./frontend/build/static/js/main.1fbf6e35.js 2026-01-02 02:04:38.797249856 +0530 IST",
+            "source_uri_details": [],
+            "state": "COMPLETED",
+            "storage_tier": "Standard",
+            "timeouts": null,
+            "version_id": "df96be42-edc9-40cc-ad76-3d0eb3e06092",
+            "work_request_id": ""
+          },
+          "sensitive_attributes": [],
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxMjAwMDAwMDAwMDAwLCJkZWxldGUiOjEyMDAwMDAwMDAwMDAsInVwZGF0ZSI6MTIwMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "data.oci_objectstorage_namespace.user_namespace",
+            "oci_objectstorage_bucket.frontend_bucket"
+          ]
+        },
+        {
+          "index_key": "static/js/main.1fbf6e35.js.LICENSE.txt",
+          "schema_version": 0,
+          "attributes": {
+            "bucket": "tejaswi-app-frontend",
+            "cache_control": null,
+            "content": null,
+            "content_disposition": null,
+            "content_encoding": null,
+            "content_language": null,
+            "content_length": "1652",
+            "content_md5": "NzaMjg1X+YuwzgmILFbqHA==",
+            "content_type": "text/plain",
+            "delete_all_object_versions": false,
+            "id": "n/axhkwnkpr4cl/b/tejaswi-app-frontend/o/static%2Fjs%2Fmain.1fbf6e35.js.LICENSE.txt",
+            "metadata": {},
+            "namespace": "axhkwnkpr4cl",
+            "object": "static/js/main.1fbf6e35.js.LICENSE.txt",
+            "opc_sse_kms_key_id": null,
+            "source": "./frontend/build/static/js/main.1fbf6e35.js.LICENSE.txt 2026-01-02 02:04:38.797147525 +0530 IST",
+            "source_uri_details": [],
+            "state": "COMPLETED",
+            "storage_tier": "Standard",
+            "timeouts": null,
+            "version_id": "c43cbcfb-162b-4f0f-b96f-d5150d9ef0b8",
+            "work_request_id": ""
+          },
+          "sensitive_attributes": [],
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxMjAwMDAwMDAwMDAwLCJkZWxldGUiOjEyMDAwMDAwMDAwMDAsInVwZGF0ZSI6MTIwMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "data.oci_objectstorage_namespace.user_namespace",
+            "oci_objectstorage_bucket.frontend_bucket"
+          ]
+        },
+        {
+          "index_key": "static/js/main.1fbf6e35.js.map",
+          "schema_version": 0,
+          "attributes": {
+            "bucket": "tejaswi-app-frontend",
+            "cache_control": null,
+            "content": null,
+            "content_disposition": null,
+            "content_encoding": null,
+            "content_language": null,
+            "content_length": "1117470",
+            "content_md5": "bYyjXum1G8OLLoj7gXnJhw==",
+            "content_type": "application/json",
+            "delete_all_object_versions": false,
+            "id": "n/axhkwnkpr4cl/b/tejaswi-app-frontend/o/static%2Fjs%2Fmain.1fbf6e35.js.map",
+            "metadata": {},
+            "namespace": "axhkwnkpr4cl",
+            "object": "static/js/main.1fbf6e35.js.map",
+            "opc_sse_kms_key_id": null,
+            "source": "./frontend/build/static/js/main.1fbf6e35.js.map 2026-01-02 02:04:38.797305397 +0530 IST",
+            "source_uri_details": [],
+            "state": "COMPLETED",
+            "storage_tier": "Standard",
+            "timeouts": null,
+            "version_id": "49c066e0-b9e3-4e00-850b-8d16063592e4",
+            "work_request_id": ""
+          },
+          "sensitive_attributes": [],
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxMjAwMDAwMDAwMDAwLCJkZWxldGUiOjEyMDAwMDAwMDAwMDAsInVwZGF0ZSI6MTIwMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "data.oci_objectstorage_namespace.user_namespace",
+            "oci_objectstorage_bucket.frontend_bucket"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "oci_objectstorage_object",
+      "name": "upload_index_html",
+      "provider": "provider[\"registry.terraform.io/hashicorp/oci\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "bucket": "tejaswi-app-frontend",
+            "cache_control": null,
+            "content": "231786437477e01cdb2a45bd2518d0bc",
+            "content_disposition": null,
+            "content_encoding": null,
+            "content_language": null,
+            "content_length": "1037",
+            "content_md5": "IxeGQ3R34BzbKkW9JRjQvA==",
+            "content_type": "text/html",
+            "delete_all_object_versions": false,
+            "id": "n/axhkwnkpr4cl/b/tejaswi-app-frontend/o/index.html",
+            "metadata": {},
+            "namespace": "axhkwnkpr4cl",
+            "object": "index.html",
+            "opc_sse_kms_key_id": null,
+            "source": null,
+            "source_uri_details": [],
+            "state": "COMPLETED",
+            "storage_tier": "Standard",
+            "timeouts": null,
+            "version_id": "62e82e25-5033-4712-927d-f98e341f3e64",
+            "work_request_id": ""
+          },
+          "sensitive_attributes": [],
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxMjAwMDAwMDAwMDAwLCJkZWxldGUiOjEyMDAwMDAwMDAwMDAsInVwZGF0ZSI6MTIwMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "data.oci_objectstorage_namespace.user_namespace",
+            "oci_objectstorage_bucket.frontend_bucket"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "random_password",
+      "name": "db_password",
+      "provider": "provider[\"registry.terraform.io/hashicorp/random\"]",
+      "instances": [
+        {
+          "schema_version": 3,
+          "attributes": {
+            "bcrypt_hash": "$2a$10$EtfJVcAcP649q1BrYtMbZuXyU7RCk71wG9kcfuCtAYKRZKiRpUTfC",
+            "id": "none",
+            "keepers": null,
+            "length": 16,
+            "lower": true,
+            "min_lower": 0,
+            "min_numeric": 0,
+            "min_special": 0,
+            "min_upper": 0,
+            "number": true,
+            "numeric": true,
+            "override_special": null,
+            "result": "3X}hr7$pZqm9NJ1U",
+            "special": true,
+            "upper": true
+          },
+          "sensitive_attributes": []
+        }
+      ]
+    }
+  ],
+  "check_results": null
+}

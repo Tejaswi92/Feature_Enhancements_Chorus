@@ -1,0 +1,403 @@
+{
+  "version": 4,
+  "terraform_version": "1.5.7",
+  "serial": 22,
+  "lineage": "c2575e88-4166-c4c5-834f-4c03a30ab385",
+  "outputs": {
+    "frontend_url": {
+      "value": "https://objectstorage.ap-hyderabad-1.oraclecloud.com/n/axhkwnkpr4cl/b/tejaswi-app-frontend/o/index.html",
+      "type": "string"
+    }
+  },
+  "resources": [
+    {
+      "mode": "data",
+      "type": "oci_objectstorage_namespace",
+      "name": "user_namespace",
+      "provider": "provider[\"registry.terraform.io/hashicorp/oci\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "compartment_id": "ocid1.compartment.oc1..aaaaaaaa5zbgk63buau7eukjy7djkyiiky7ayfsjm27vvht2qlkgr3kgj7za",
+            "id": "ObjectStorageNamespaceDataSource-305460146",
+            "namespace": "axhkwnkpr4cl"
+          },
+          "sensitive_attributes": []
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "oci_objectstorage_bucket",
+      "name": "frontend_bucket",
+      "provider": "provider[\"registry.terraform.io/hashicorp/oci\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "access_type": "ObjectRead",
+            "approximate_count": "4",
+            "approximate_size": "3559",
+            "auto_tiering": "Disabled",
+            "bucket_id": "ocid1.bucket.oc1.ap-hyderabad-1.aaaaaaaa7rizksxnyadkvxjegty4bpxfmtecuw4cbneflnorn3etgmc6trja",
+            "compartment_id": "ocid1.compartment.oc1..aaaaaaaa5zbgk63buau7eukjy7djkyiiky7ayfsjm27vvht2qlkgr3kgj7za",
+            "created_by": "ocid1.user.oc1..aaaaaaaabywefeuujcos76rt5mpea2ywut3qxcbsan65hjcw3cpwiycmp6ya",
+            "defined_tags": {
+              "Oracle-Tags.CreatedBy": "default/tejaswi.toshita@gmail.com",
+              "Oracle-Tags.CreatedOn": "2026-01-01T20:24:02.012Z"
+            },
+            "etag": "1d6cce7c-ba70-45bf-9bd5-feb44bacd352",
+            "freeform_tags": {},
+            "id": "n/axhkwnkpr4cl/b/tejaswi-app-frontend",
+            "is_read_only": false,
+            "kms_key_id": null,
+            "metadata": {},
+            "name": "tejaswi-app-frontend",
+            "namespace": "axhkwnkpr4cl",
+            "object_events_enabled": false,
+            "object_lifecycle_policy_etag": null,
+            "replication_enabled": false,
+            "retention_rules": [],
+            "storage_tier": "Standard",
+            "time_created": "2026-01-01 20:24:02.02 +0000 UTC",
+            "timeouts": null,
+            "versioning": "Disabled"
+          },
+          "sensitive_attributes": [],
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxMjAwMDAwMDAwMDAwLCJkZWxldGUiOjEyMDAwMDAwMDAwMDAsInVwZGF0ZSI6MTIwMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "data.oci_objectstorage_namespace.user_namespace"
+          ],
+          "create_before_destroy": true
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "oci_objectstorage_bucket",
+      "name": "my_seamless_bucket",
+      "provider": "provider[\"registry.terraform.io/hashicorp/oci\"]",
+      "instances": [
+        {
+          "schema_version": 0,
+          "attributes": {
+            "access_type": "ObjectRead",
+            "approximate_count": "1",
+            "approximate_size": "260",
+            "auto_tiering": "Disabled",
+            "bucket_id": "ocid1.bucket.oc1.ap-hyderabad-1.aaaaaaaadkq53qsgzjkcfzogjw6wajvbqvcwjqfhxrowb7h5uz7r6dzxlkea",
+            "compartment_id": "ocid1.compartment.oc1..aaaaaaaa5zbgk63buau7eukjy7djkyiiky7ayfsjm27vvht2qlkgr3kgj7za",
+            "created_by": "ocid1.user.oc1..aaaaaaaabywefeuujcos76rt5mpea2ywut3qxcbsan65hjcw3cpwiycmp6ya",
+            "defined_tags": {
+              "Oracle-Tags.CreatedBy": "default/tejaswi.toshita@gmail.com",
+              "Oracle-Tags.CreatedOn": "2026-01-01T19:58:07.780Z"
+            },
+            "etag": "cb0be384-c727-4e9d-9c67-afb827256282",
+            "freeform_tags": {},
+            "id": "n/axhkwnkpr4cl/b/tejaswi-deployment-bucket",
+            "is_read_only": false,
+            "kms_key_id": null,
+            "metadata": {},
+            "name": "tejaswi-deployment-bucket",
+            "namespace": "axhkwnkpr4cl",
+            "object_events_enabled": false,
+            "object_lifecycle_policy_etag": null,
+            "replication_enabled": false,
+            "retention_rules": [],
+            "storage_tier": "Standard",
+            "time_created": "2026-01-01 19:58:07.785 +0000 UTC",
+            "timeouts": null,
+            "versioning": "Suspended"
+          },
+          "sensitive_attributes": [],
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxMjAwMDAwMDAwMDAwLCJkZWxldGUiOjEyMDAwMDAwMDAwMDAsInVwZGF0ZSI6MTIwMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "data.oci_objectstorage_namespace.user_namespace"
+          ]
+        }
+      ]
+    },
+    {
+      "mode": "managed",
+      "type": "oci_objectstorage_object",
+      "name": "upload_frontend",
+      "provider": "provider[\"registry.terraform.io/hashicorp/oci\"]",
+      "instances": [
+        {
+          "index_key": "asset-manifest.json",
+          "schema_version": 0,
+          "attributes": {
+            "bucket": "tejaswi-app-frontend",
+            "cache_control": null,
+            "content": null,
+            "content_disposition": null,
+            "content_encoding": null,
+            "content_language": null,
+            "content_length": "369",
+            "content_md5": "FkxR54WZ+f5+CJapuCwdeg==",
+            "content_type": "application/octet-stream",
+            "delete_all_object_versions": false,
+            "id": "n/axhkwnkpr4cl/b/tejaswi-app-frontend/o/asset-manifest.json",
+            "metadata": {},
+            "namespace": "axhkwnkpr4cl",
+            "object": "asset-manifest.json",
+            "opc_sse_kms_key_id": null,
+            "source": "./frontend/build/asset-manifest.json 2026-01-02 01:50:52.107814842 +0530 IST",
+            "source_uri_details": [],
+            "state": "COMPLETED",
+            "storage_tier": "Standard",
+            "timeouts": null,
+            "version_id": "813fc173-4b27-4287-8b52-9599b056acc3",
+            "work_request_id": ""
+          },
+          "sensitive_attributes": [],
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxMjAwMDAwMDAwMDAwLCJkZWxldGUiOjEyMDAwMDAwMDAwMDAsInVwZGF0ZSI6MTIwMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "data.oci_objectstorage_namespace.user_namespace",
+            "oci_objectstorage_bucket.frontend_bucket"
+          ]
+        },
+        {
+          "index_key": "index.html",
+          "schema_version": 0,
+          "attributes": {
+            "bucket": "tejaswi-app-frontend",
+            "cache_control": null,
+            "content": null,
+            "content_disposition": null,
+            "content_encoding": null,
+            "content_language": null,
+            "content_length": "930",
+            "content_md5": "xzXl2KewDmIRwFnXDZSB7g==",
+            "content_type": "text/html",
+            "delete_all_object_versions": false,
+            "id": "n/axhkwnkpr4cl/b/tejaswi-app-frontend/o/index.html",
+            "metadata": {},
+            "namespace": "axhkwnkpr4cl",
+            "object": "index.html",
+            "opc_sse_kms_key_id": null,
+            "source": "./frontend/build/index.html 2026-01-02 01:50:52.1078148 +0530 IST",
+            "source_uri_details": [],
+            "state": "COMPLETED",
+            "storage_tier": "Standard",
+            "timeouts": null,
+            "version_id": "f0fdb1bb-24fa-472e-bb95-6faa9c4920b3",
+            "work_request_id": ""
+          },
+          "sensitive_attributes": [],
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxMjAwMDAwMDAwMDAwLCJkZWxldGUiOjEyMDAwMDAwMDAwMDAsInVwZGF0ZSI6MTIwMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "data.oci_objectstorage_namespace.user_namespace",
+            "oci_objectstorage_bucket.frontend_bucket"
+          ]
+        },
+        {
+          "index_key": "manifest.json",
+          "schema_version": 0,
+          "attributes": {
+            "bucket": "tejaswi-app-frontend",
+            "cache_control": null,
+            "content": null,
+            "content_disposition": null,
+            "content_encoding": null,
+            "content_language": null,
+            "content_length": "608",
+            "content_md5": "IUi/0ncp7tgYP/cKXfz+iw==",
+            "content_type": "application/octet-stream",
+            "delete_all_object_versions": false,
+            "id": "n/axhkwnkpr4cl/b/tejaswi-app-frontend/o/manifest.json",
+            "metadata": {},
+            "namespace": "axhkwnkpr4cl",
+            "object": "manifest.json",
+            "opc_sse_kms_key_id": null,
+            "source": "./frontend/build/manifest.json 2026-01-02 01:50:48.207746473 +0530 IST",
+            "source_uri_details": [],
+            "state": "COMPLETED",
+            "storage_tier": "Standard",
+            "timeouts": null,
+            "version_id": "631a0fdb-a22c-4bed-b6d0-1fa82684e271",
+            "work_request_id": ""
+          },
+          "sensitive_attributes": [],
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxMjAwMDAwMDAwMDAwLCJkZWxldGUiOjEyMDAwMDAwMDAwMDAsInVwZGF0ZSI6MTIwMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "data.oci_objectstorage_namespace.user_namespace",
+            "oci_objectstorage_bucket.frontend_bucket"
+          ]
+        },
+        {
+          "index_key": "static/css/main.0866ccd2.css",
+          "schema_version": 0,
+          "attributes": {
+            "bucket": "tejaswi-app-frontend",
+            "cache_control": null,
+            "content": null,
+            "content_disposition": null,
+            "content_encoding": null,
+            "content_language": null,
+            "content_length": "27726",
+            "content_md5": "Rju/sO2cVZHuIDxOGHZ/sQ==",
+            "content_type": "text/css",
+            "delete_all_object_versions": false,
+            "id": "n/axhkwnkpr4cl/b/tejaswi-app-frontend/o/static%2Fcss%2Fmain.0866ccd2.css",
+            "metadata": {},
+            "namespace": "axhkwnkpr4cl",
+            "object": "static/css/main.0866ccd2.css",
+            "opc_sse_kms_key_id": null,
+            "source": "./frontend/build/static/css/main.0866ccd2.css 2026-01-02 01:50:52.110503131 +0530 IST",
+            "source_uri_details": [],
+            "state": "COMPLETED",
+            "storage_tier": "Standard",
+            "timeouts": null,
+            "version_id": "a59eaf73-af29-43a7-bb21-0114f18feaad",
+            "work_request_id": ""
+          },
+          "sensitive_attributes": [],
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxMjAwMDAwMDAwMDAwLCJkZWxldGUiOjEyMDAwMDAwMDAwMDAsInVwZGF0ZSI6MTIwMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "data.oci_objectstorage_namespace.user_namespace",
+            "oci_objectstorage_bucket.frontend_bucket"
+          ]
+        },
+        {
+          "index_key": "static/css/main.0866ccd2.css.map",
+          "schema_version": 0,
+          "attributes": {
+            "bucket": "tejaswi-app-frontend",
+            "cache_control": null,
+            "content": null,
+            "content_disposition": null,
+            "content_encoding": null,
+            "content_language": null,
+            "content_length": "58058",
+            "content_md5": "Goire8H3dMuhEBIHDO2efg==",
+            "content_type": "application/octet-stream",
+            "delete_all_object_versions": false,
+            "id": "n/axhkwnkpr4cl/b/tejaswi-app-frontend/o/static%2Fcss%2Fmain.0866ccd2.css.map",
+            "metadata": {},
+            "namespace": "axhkwnkpr4cl",
+            "object": "static/css/main.0866ccd2.css.map",
+            "opc_sse_kms_key_id": null,
+            "source": "./frontend/build/static/css/main.0866ccd2.css.map 2026-01-02 01:50:52.110490089 +0530 IST",
+            "source_uri_details": [],
+            "state": "COMPLETED",
+            "storage_tier": "Standard",
+            "timeouts": null,
+            "version_id": "9471a11f-29fe-4e60-8dde-174265d7a0ac",
+            "work_request_id": ""
+          },
+          "sensitive_attributes": [],
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxMjAwMDAwMDAwMDAwLCJkZWxldGUiOjEyMDAwMDAwMDAwMDAsInVwZGF0ZSI6MTIwMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "data.oci_objectstorage_namespace.user_namespace",
+            "oci_objectstorage_bucket.frontend_bucket"
+          ]
+        },
+        {
+          "index_key": "static/js/main.611db81b.js",
+          "schema_version": 0,
+          "attributes": {
+            "bucket": "tejaswi-app-frontend",
+            "cache_control": null,
+            "content": null,
+            "content_disposition": null,
+            "content_encoding": null,
+            "content_language": null,
+            "content_length": "257061",
+            "content_md5": "GHLt/PRmicCWmIE3nEjvAg==",
+            "content_type": "application/javascript",
+            "delete_all_object_versions": false,
+            "id": "n/axhkwnkpr4cl/b/tejaswi-app-frontend/o/static%2Fjs%2Fmain.611db81b.js",
+            "metadata": {},
+            "namespace": "axhkwnkpr4cl",
+            "object": "static/js/main.611db81b.js",
+            "opc_sse_kms_key_id": null,
+            "source": "./frontend/build/static/js/main.611db81b.js 2026-01-02 01:50:52.110532505 +0530 IST",
+            "source_uri_details": [],
+            "state": "COMPLETED",
+            "storage_tier": "Standard",
+            "timeouts": null,
+            "version_id": "c429e5aa-da37-4aaa-870f-0bc38a9d359c",
+            "work_request_id": ""
+          },
+          "sensitive_attributes": [],
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxMjAwMDAwMDAwMDAwLCJkZWxldGUiOjEyMDAwMDAwMDAwMDAsInVwZGF0ZSI6MTIwMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "data.oci_objectstorage_namespace.user_namespace",
+            "oci_objectstorage_bucket.frontend_bucket"
+          ]
+        },
+        {
+          "index_key": "static/js/main.611db81b.js.LICENSE.txt",
+          "schema_version": 0,
+          "attributes": {
+            "bucket": "tejaswi-app-frontend",
+            "cache_control": null,
+            "content": null,
+            "content_disposition": null,
+            "content_encoding": null,
+            "content_language": null,
+            "content_length": "1652",
+            "content_md5": "NzaMjg1X+YuwzgmILFbqHA==",
+            "content_type": "application/octet-stream",
+            "delete_all_object_versions": false,
+            "id": "n/axhkwnkpr4cl/b/tejaswi-app-frontend/o/static%2Fjs%2Fmain.611db81b.js.LICENSE.txt",
+            "metadata": {},
+            "namespace": "axhkwnkpr4cl",
+            "object": "static/js/main.611db81b.js.LICENSE.txt",
+            "opc_sse_kms_key_id": null,
+            "source": "./frontend/build/static/js/main.611db81b.js.LICENSE.txt 2026-01-02 01:50:52.110698586 +0530 IST",
+            "source_uri_details": [],
+            "state": "COMPLETED",
+            "storage_tier": "Standard",
+            "timeouts": null,
+            "version_id": "aa031faa-c7c1-4230-b2fd-eed5661b9a85",
+            "work_request_id": ""
+          },
+          "sensitive_attributes": [],
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxMjAwMDAwMDAwMDAwLCJkZWxldGUiOjEyMDAwMDAwMDAwMDAsInVwZGF0ZSI6MTIwMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "data.oci_objectstorage_namespace.user_namespace",
+            "oci_objectstorage_bucket.frontend_bucket"
+          ]
+        },
+        {
+          "index_key": "static/js/main.611db81b.js.map",
+          "schema_version": 0,
+          "attributes": {
+            "bucket": "tejaswi-app-frontend",
+            "cache_control": null,
+            "content": null,
+            "content_disposition": null,
+            "content_encoding": null,
+            "content_language": null,
+            "content_length": "1117470",
+            "content_md5": "tCoAujmMaBBgudth9HZQvg==",
+            "content_type": "application/octet-stream",
+            "delete_all_object_versions": false,
+            "id": "n/axhkwnkpr4cl/b/tejaswi-app-frontend/o/static%2Fjs%2Fmain.611db81b.js.map",
+            "metadata": {},
+            "namespace": "axhkwnkpr4cl",
+            "object": "static/js/main.611db81b.js.map",
+            "opc_sse_kms_key_id": null,
+            "source": "./frontend/build/static/js/main.611db81b.js.map 2026-01-02 01:50:52.110683586 +0530 IST",
+            "source_uri_details": [],
+            "state": "COMPLETED",
+            "storage_tier": "Standard",
+            "timeouts": null,
+            "version_id": "4df0a8a9-367d-4d98-8439-f29c84466f84",
+            "work_request_id": ""
+          },
+          "sensitive_attributes": [],
+          "private": "eyJlMmJmYjczMC1lY2FhLTExZTYtOGY4OC0zNDM2M2JjN2M0YzAiOnsiY3JlYXRlIjoxMjAwMDAwMDAwMDAwLCJkZWxldGUiOjEyMDAwMDAwMDAwMDAsInVwZGF0ZSI6MTIwMDAwMDAwMDAwMH19",
+          "dependencies": [
+            "data.oci_objectstorage_namespace.user_namespace",
+            "oci_objectstorage_bucket.frontend_bucket"
+          ]
+        }
+      ]
+    }
+  ],
+  "check_results": null
+}

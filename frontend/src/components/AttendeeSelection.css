@@ -1,0 +1,300 @@
+.attendee-page {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.page-title {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.page-title h1 {
+  font-size: 2rem;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.page-subtitle {
+  color: #666;
+  font-size: 1.1rem;
+}
+
+.attendee-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.activity-summary {
+  text-align: center;
+  padding: 30px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 16px;
+}
+
+.activity-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+.activity-summary h2 {
+  margin: 0 0 12px 0;
+  font-size: 1.8rem;
+}
+
+.activity-desc {
+  opacity: 0.9;
+  margin-bottom: 20px;
+}
+
+.activity-cost {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 16px 24px;
+  border-radius: 12px;
+  display: inline-flex;
+}
+
+.cost-label {
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.cost-value {
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.attendee-form {
+  padding: 30px;
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.user-badge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #e8f4fd;
+  padding: 12px 16px;
+  border-radius: 8px;
+  margin-bottom: 24px;
+  color: #1976d2;
+}
+
+.badge-icon {
+  font-size: 24px;
+}
+
+.attendee-counter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+.counter-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid #667eea;
+  background: white;
+  color: #667eea;
+  font-size: 24px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.counter-btn:hover:not(:disabled) {
+  background: #667eea;
+  color: white;
+}
+
+.counter-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.attendee-counter input {
+  width: 80px;
+  text-align: center;
+  font-size: 2rem;
+  font-weight: bold;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  padding: 8px;
+}
+
+.attendee-counter input:focus {
+  outline: none;
+  border-color: #667eea;
+}
+
+.payment-breakdown {
+  background: #f8f9fa;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 24px 0;
+}
+
+.breakdown-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.breakdown-row:last-child {
+  border-bottom: none;
+}
+
+.breakdown-row.total {
+  font-weight: bold;
+  font-size: 1.2rem;
+  color: #667eea;
+  padding-top: 12px;
+  border-top: 2px solid #667eea;
+  margin-top: 8px;
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.btn-lg {
+  padding: 14px 32px !important;
+  font-size: 1.1rem !important;
+}
+
+.login-prompt {
+  text-align: center;
+  padding: 40px;
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.prompt-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+.login-prompt h3 {
+  margin: 0 0 12px 0;
+  color: #333;
+}
+
+.login-prompt p {
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.or-text {
+  color: #999;
+  margin: 16px 0 !important;
+  font-size: 0.9rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .attendee-page {
+    padding: 16px;
+  }
+  
+  .page-title h1 {
+    font-size: 1.8rem;
+  }
+  
+  .activity-summary {
+    padding: 24px;
+  }
+  
+  .attendee-form {
+    padding: 24px;
+  }
+  
+  .attendee-counter input {
+    width: 60px;
+    font-size: 1.5rem;
+  }
+  
+  .counter-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .attendee-page {
+    padding: 12px;
+  }
+  
+  .page-title h1 {
+    font-size: 1.5rem;
+  }
+  
+  .page-subtitle {
+    font-size: 0.95rem;
+  }
+  
+  .activity-summary {
+    padding: 20px;
+  }
+  
+  .activity-icon {
+    font-size: 36px;
+  }
+  
+  .activity-summary h2 {
+    font-size: 1.4rem;
+  }
+  
+  .cost-value {
+    font-size: 1.5rem;
+  }
+  
+  .attendee-form {
+    padding: 20px;
+  }
+  
+  .attendee-counter {
+    gap: 12px;
+  }
+  
+  .attendee-counter input {
+    width: 50px;
+    font-size: 1.3rem;
+  }
+  
+  .counter-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 18px;
+  }
+  
+  .form-actions {
+    flex-direction: column;
+  }
+  
+  .form-actions .btn {
+    width: 100%;
+  }
+  
+  .payment-breakdown {
+    padding: 16px;
+  }
+}
+
